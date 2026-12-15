@@ -1,5 +1,31 @@
 # svelte-currency-input
 
+A masked form input that converts numbers to localized currency formats as you type
+
+## Table of contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [How it works](#how-it-works)
+- [API](#api)
+- [Props](#props)
+- [Types](#types)
+- [Examples](#examples)
+- [International currencies](#international-currencies)
+- [Decimal precision](#decimal-precision)
+- [Min, max, and step](#min-max-and-step)
+- [Custom prefix and suffix](#custom-prefix-and-suffix)
+- [Abbreviations](#abbreviations)
+- [Callbacks](#callbacks)
+- [Input element reference](#input-element-reference)
+- [Styling](#styling)
+- [Exported utilities](#exported-utilities)
+- [formatValue options](#formatvalue-options)
+- [Svelte 4](#svelte-4)
+
+---
+
 A fully-featured currency input component for Svelte 5 that handles formatting, localization, and validation as you type.
 
 ![svelte-currency-input examples](static/svelte-currency-input-examples.png)
@@ -56,9 +82,9 @@ yarn add @canutin/svelte-currency-input
 
 ```svelte
 <script lang="ts">
-	import { CurrencyInput } from '@canutin/svelte-currency-input';
+    import { CurrencyInput } from '@canutin/svelte-currency-input';
 
-	let value = $state('1234.56');
+    let value = $state('1234.56');
 </script>
 
 <CurrencyInput bind:value intlConfig={{ locale: 'en-US', currency: 'USD' }} />
@@ -78,8 +104,8 @@ The formatted display (e.g., `$1,234.56`) is handled internally. For form submis
 
 ```svelte
 <form>
-	<CurrencyInput bind:value name="display" />
-	<input type="hidden" name="amount" {value} />
+    <CurrencyInput bind:value name="display" />
+    <input type="hidden" name="amount" {value} />
 </form>
 ```
 
@@ -118,15 +144,15 @@ The formatted display (e.g., `$1,234.56`) is handled internally. For form submis
 
 ```typescript
 interface IntlConfig {
-	locale: string;
-	currency?: string;
-	// Also accepts other Intl.NumberFormatOptions
+    locale: string;
+    currency?: string;
+    // Also accepts other Intl.NumberFormatOptions
 }
 
 interface CurrencyInputValues {
-	float: number | null; // Parsed number or null if empty
-	formatted: string; // Display value: "$1,234.56"
-	value: string; // Raw value: "1234.56"
+    float: number | null; // Parsed number or null if empty
+    formatted: string; // Display value: "$1,234.56"
+    value: string; // Raw value: "1234.56"
 }
 ```
 
@@ -144,10 +170,10 @@ interface CurrencyInputValues {
 ```svelte
 <!-- Limit to 2 decimals while typing, pad to 2 on blur -->
 <CurrencyInput
-	bind:value
-	intlConfig={{ locale: 'en-US', currency: 'USD' }}
-	decimalsLimit={2}
-	decimalScale={2}
+    bind:value
+    intlConfig={{ locale: 'en-US', currency: 'USD' }}
+    decimalsLimit={2}
+    decimalScale={2}
 />
 ```
 
@@ -156,11 +182,11 @@ interface CurrencyInputValues {
 ```svelte
 <!-- Use arrow keys to increment/decrement by 10, constrained to 0-100 -->
 <CurrencyInput
-	bind:value
-	intlConfig={{ locale: 'en-US', currency: 'USD' }}
-	min={0}
-	max={100}
-	step={10}
+    bind:value
+    intlConfig={{ locale: 'en-US', currency: 'USD' }}
+    min={0}
+    max={100}
+    step={10}
 />
 ```
 
@@ -180,9 +206,9 @@ Type `1k`, `2.5m`, or `1b` to quickly enter large numbers:
 
 ```svelte
 <CurrencyInput
-	bind:value
-	intlConfig={{ locale: 'en-US', currency: 'USD' }}
-	placeholder="Try 1k, 2.5m, or 1b"
+    bind:value
+    intlConfig={{ locale: 'en-US', currency: 'USD' }}
+    placeholder="Try 1k, 2.5m, or 1b"
 />
 <!-- Typing "2.5m" results in value="2500000" -->
 ```
@@ -191,14 +217,14 @@ Type `1k`, `2.5m`, or `1b` to quickly enter large numbers:
 
 ```svelte
 <CurrencyInput
-	bind:value
-	intlConfig={{ locale: 'en-US', currency: 'USD' }}
-	oninputvalue={({ float, formatted, value }) => {
-		console.log('On input:', { float, formatted, value });
-	}}
-	onchangevalue={({ float, formatted, value }) => {
-		console.log('On blur:', { float, formatted, value });
-	}}
+    bind:value
+    intlConfig={{ locale: 'en-US', currency: 'USD' }}
+    oninputvalue={({ float, formatted, value }) => {
+        console.log('On input:', { float, formatted, value });
+    }}
+    onchangevalue={({ float, formatted, value }) => {
+        console.log('On blur:', { float, formatted, value });
+    }}
 />
 ```
 
@@ -206,11 +232,11 @@ Type `1k`, `2.5m`, or `1b` to quickly enter large numbers:
 
 ```svelte
 <script>
-	let inputRef = $state(null);
+    let inputRef = $state(null);
 
-	function focusInput() {
-		inputRef?.focus();
-	}
+    function focusInput() {
+        inputRef?.focus();
+    }
 </script>
 
 <CurrencyInput bind:ref={inputRef} bind:value />
@@ -233,14 +259,14 @@ For dynamic styling based on value (positive/negative/zero), use the callback:
 
 ```svelte
 <script>
-	let value = $state('');
-	let colorClass = $state('');
+    let value = $state('');
+    let colorClass = $state('');
 
-	function updateStyle({ float }) {
-		if (float === null || float === 0) colorClass = 'text-gray-500';
-		else if (float > 0) colorClass = 'text-green-600';
-		else colorClass = 'text-red-600';
-	}
+    function updateStyle({ float }) {
+        if (float === null || float === 0) colorClass = 'text-gray-500';
+        else if (float > 0) colorClass = 'text-green-600';
+        else colorClass = 'text-red-600';
+    }
 </script>
 
 <CurrencyInput bind:value class="border px-3 py-2 {colorClass}" oninputvalue={updateStyle} />
@@ -252,17 +278,17 @@ The package exports utility functions for use outside the component:
 
 ```typescript
 import {
-	formatValue,
-	getLocaleConfig,
-	cleanValue,
-	parseAbbrValue,
-	abbrValue
+    formatValue,
+    getLocaleConfig,
+    cleanValue,
+    parseAbbrValue,
+    abbrValue
 } from '@canutin/svelte-currency-input';
 
 // Format a value with locale
 const formatted = formatValue({
-	value: '1234.56',
-	intlConfig: { locale: 'en-US', currency: 'USD' }
+    value: '1234.56',
+    intlConfig: { locale: 'en-US', currency: 'USD' }
 });
 // → "$1,234.56"
 
@@ -294,28 +320,28 @@ By default, `formatValue` truncates decimals to `decimalScale`. Set `roundValue:
 ```typescript
 // Default: truncates
 formatValue({
-	value: '87.5',
-	intlConfig: { locale: 'en-US', currency: 'USD' },
-	decimalScale: 0
+    value: '87.5',
+    intlConfig: { locale: 'en-US', currency: 'USD' },
+    decimalScale: 0
 });
 // → "$87"
 
 // With roundValue: rounds
 formatValue({
-	value: '87.5',
-	intlConfig: { locale: 'en-US', currency: 'USD' },
-	decimalScale: 0,
-	roundValue: true
+    value: '87.5',
+    intlConfig: { locale: 'en-US', currency: 'USD' },
+    decimalScale: 0,
+    roundValue: true
 });
 // → "$88"
 
 // Useful for computed values with floating-point issues
 const sum = 500.75 + 300.5 - 200.25 - 150.33; // = 450.66999999999996
 formatValue({
-	value: String(sum),
-	intlConfig: { locale: 'en-US', currency: 'USD' },
-	decimalScale: 2,
-	roundValue: true
+    value: String(sum),
+    intlConfig: { locale: 'en-US', currency: 'USD' },
+    decimalScale: 2,
+    roundValue: true
 });
 // → "$450.67" (without roundValue, would be "$450.66")
 ```
@@ -336,4 +362,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, testing, and con
 
 ## License
 
-[MIT](./LICENSE)
+`MIT` — see [LICENSE](LICENSE), which is the original licence and has not been modified.

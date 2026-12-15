@@ -233,3 +233,7 @@ Commit messages should follow [Conventional Commits](https://www.conventionalcom
 - Open a [discussion](https://github.com/fmaclen/svelte-currency-input/discussions) for questions
 - Check existing [issues](https://github.com/fmaclen/svelte-currency-input/issues) for similar problems
 - Review the [README](./README.md) for API documentation
+
+## Maintainer
+
+This repository is maintained by [@abhishekvishwakarma-maker](https://github.com/abhishekvishwakarma-maker).
